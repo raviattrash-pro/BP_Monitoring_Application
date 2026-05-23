@@ -130,7 +130,7 @@ erDiagram
     USERS {
         Long id PK
         String name "nullable=false, len=100"
-        String email UK "nullable=false, len=100"
+        String email "unique, nullable=false, len=100"
         String password "nullable=false"
         String role "nullable=false, len=20"
         LocalDateTime createdAt
@@ -212,7 +212,7 @@ erDiagram
         String category "Enum: APPOINTMENT, PRESCRIPTION, BILL..."
         String fileName "nullable=false, len=255"
         String mimeType "nullable=false, len=100"
-        String content LOB "LONGTEXT (Base64)"
+        String content "LONGTEXT (Base64) LOB"
         LocalDate documentDate
         String notes "len=1000"
         LocalDateTime createdAt "nullable=false"
@@ -252,11 +252,12 @@ Standard stateless request filter sequencing showing how JWT verification secure
 ```mermaid
 sequenceDiagram
     autonumber
-    actor User as React Client (PWA)
-    participant Sec as JwtFilter (Security)
-    participant Context as SecurityContext
-    participant Controller as REST Controller
-    participant DB as TiDB Database
+    actor User as "React Client (PWA)"
+    participant Sec as "JwtFilter (Security)"
+    participant Context as "SecurityContext"
+    participant Controller as "REST Controller"
+    participant DB as "TiDB Database"
+
 
     User->>Sec: HTTP Request + Authorization Header [Bearer <token>]
     alt Token Missing or Invalid
