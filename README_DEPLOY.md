@@ -8,8 +8,9 @@ This guide provides step-by-step instructions to deploy your application for **f
 
 1.  **Sign Up**: Go to [TiDB Cloud](https://tidbcloud.com/) and create a free **Serverless** cluster.
 2.  **Get Credentials**: Click **"Connect"**. Note down your **Host**, **Port (4000)**, **User**, and **Password**.
-3.  **JDBC URL Pattern**: Your `DB_URL` should look like this (remove any curly braces):
-    `jdbc:mysql://YOUR_HOST:4000/test?user=YOUR_USER&password=YOUR_PASSWORD&sslMode=VERIFY_IDENTITY`
+3.  **JDBC URL Pattern**: Your `DB_URL` should look like this:
+    `jdbc:mysql://YOUR_HOST:4000/test?sslMode=VERIFY_IDENTITY&enabledTLSProtocols=TLSv1.2`
+    Do not wrap the host in `[]`, and do not paste the extra `(https://...)` text that TiDB sometimes shows alongside the connection details.
 
 ---
 
@@ -22,9 +23,9 @@ This guide provides step-by-step instructions to deploy your application for **f
     - **Region**: Choose the one closest to you.
     - **Plan**: `Free`
 4.  **Environment Variables** (Go to the "Environment" tab):
-    - `DB_URL`: (Your JDBC URL from Phase 1)
-    - `DB_USERNAME`: (Your TiDB User)
-    - `DB_PASSWORD`: (Your TiDB Password)
+    - `DB_URL` or `SPRING_DATASOURCE_URL`: (Your JDBC URL from Phase 1)
+    - `DB_USERNAME` or `SPRING_DATASOURCE_USERNAME`: (Your TiDB User)
+    - `DB_PASSWORD` or `SPRING_DATASOURCE_PASSWORD`: (Your TiDB Password)
     - `DB_DIALECT`: `org.hibernate.dialect.MySQLDialect`
     - `JWT_SECRET`: (Any long random string)
     - `TWILIO_SID`: (From your Twilio Console)
